@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Police Portal — Dashboard</title>
+<link rel="stylesheet" href="style.css" />
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <img src="logo.png" alt="AP Police" class="logo-sm" />
+    <h1>Police Portal</h1>
+    <div style="margin-left:auto; display:flex; gap:8px; align-items:center;">
+      <span id="stationLabel" class="small" style="opacity:.9"></span>
+      <button id="logoutBtn" class="btn ghost" style="padding:6px 12px;font-size:13px;">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0;color:var(--maroon)">Add QR Code</h2>
+      <form id="addForm">
+        <label for="name">Name</label>
+        <input id="name" type="text" required placeholder="Full name" />
+
+        <label for="phone">Phone Number</label>
+        <input id="phone" type="tel" required placeholder="e.g. 9989478236" pattern="[0-9+\- ]{6,}" />
+
+        <label for="mapsLink">Google Maps Location Link</label>
+        <input id="mapsLink" type="url" required placeholder="https://maps.google.com/?q=16.3067,80.4365" />
+
+        <label for="details">Details (optional)</label>
+        <textarea id="details" placeholder="Any additional info"></textarea>
+
+        <button class="btn primary block" type="submit">Save & Generate QR</button>
+        <div class="error" id="addErr"></div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="flex-between">
+        <h2 style="margin:0;color:var(--maroon)">Saved Records</h2>
+        <button id="refreshBtn" class="btn ghost" style="padding:8px 12px;font-size:13px;">Refresh</button>
+      </div>
+      <p class="small muted">QR codes encode all the details — scanning from any phone shows the info with a tap-to-open Google Maps link.</p>
+      <div id="list" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+  <script>PolicePortal.initDashboard();</script>
+</body>
+</html>

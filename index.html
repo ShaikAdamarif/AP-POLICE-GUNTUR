@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Police Portal — Login</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <img src="logo.png" alt="AP Police" class="logo-sm" />
+    <h1>Police Portal</h1>
+  </header>
+  <div class="login-wrap">
+    <div class="card login-card">
+      <img src="logo.png" alt="AP Police" class="big-logo" />
+      <h2>Police Portal</h2>
+      <p class="sub">Sign in with your station code</p>
+      <form id="loginForm">
+        <label for="stationCode">Station Code</label>
+        <input id="stationCode" type="text" autocomplete="off" placeholder="e.g. old guntur" required />
+        <button class="btn primary block" type="submit">Login</button>
+        <div class="error" id="err"></div>
+      </form>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script>PolicePortal.initLogin();</script>
+</body>
+</html>
